@@ -1,0 +1,12 @@
+{
+  "01_Intro.pdf": "ML im Produkt",
+  "02_risk_lecture.pdf": "Korrektheit und Risiko",
+  "03_requirements.pdf": "Systemanforderungen",
+  "04_05_mistakes.pdf": "Fehlerfolgen begrenzen",
+  "06_accuracy.pdf": "Modellgüte messen",
+  "02_risk_full.pdf": "Risiko, Garantien und Abwägung",
+  "07_model_testing.pdf": "Modelltests",
+  "08_deploying.pdf": "Deployment",
+  "09-a_testing_in_production.pdf": "Testen im Betrieb",
+  "10_data_quality.pdf": "Datenqualität"
+}

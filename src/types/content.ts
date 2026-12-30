@@ -1,6 +1,8 @@
 import type { IconName } from "../lib/icons";
 
-export type SubjectId = "rabs" | "laa" | "vs" | "aud" | "disma" | "dsv";
+export type SubjectId =
+  | "rabs" | "laa" | "vs" | "aud" | "disma" | "dsv"
+  | "sto" | "dbs" | "se" | "ml" | "se4ai";
 
 export type ModeId = "study" | "flash" | "practice";
 
