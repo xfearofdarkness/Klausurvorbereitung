@@ -29,6 +29,60 @@ quelle: Kap3-ERM2RM.pdf, Folien 12-15
 
 Bei vertikaler Partitionierung ist eine Instanz auf die Tabellen ihrer Klassen verteilt, die ID wird wiederholt. Bei horizontaler Partitionierung steht sie vollständig in ihrer Hausklasse. Bei voller Redundanz steht sie mit den jeweiligen Attributen in jeder Klasse, zu der sie gehört.
 
+## Ablauf: Projektmitarbeit als eigene Tabelle abbilden
+nach: n:m-Beziehungen abbilden
+quelle: Kap3-ERM2RM.pdf, Folien 4-5
+
+```json
+{
+  "id": "mitarbeit-abbilden",
+  "visual": {
+    "kind": "graph",
+    "directed": true,
+    "nodes": [
+      { "id": "p", "label": "P", "x": 14, "y": 36, "note": "PERSON" },
+      { "id": "m", "label": "M", "x": 50, "y": 9, "note": "MITARBEIT" },
+      { "id": "j", "label": "J", "x": 86, "y": 36, "note": "PROJEKT" }
+    ],
+    "edges": [
+      { "to": "p", "label": "PersNr", "from": "m" },
+      { "to": "j", "label": "ProjNr", "from": "m" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Entity-Mengen übernehmen",
+      "text": "PERSON und PROJEKT werden eigene Tabellen mit PersNr bzw. ProjNr als Primärschlüssel.",
+      "highlights": [
+        { "kind": "graph-node", "node": "p", "role": "active" },
+        { "kind": "graph-node", "node": "j", "role": "active" }
+      ]
+    },
+    {
+      "title": "Beziehung als Tabelle anlegen",
+      "text": "Die n:m-Beziehung wird zur eigenen Tabelle PROJEKTMITARBEIT. Das Beziehungsattribut Stunden gehört in diese Tabelle.",
+      "highlights": [
+        { "kind": "graph-node", "node": "m", "role": "active" }
+      ]
+    },
+    {
+      "title": "Zwei Verweise zusammenführen",
+      "text": "PersNr und ProjNr sind in PROJEKTMITARBEIT Fremdschlüssel und bilden in diesem Beispiel gemeinsam den Primärschlüssel.",
+      "highlights": [
+        { "kind": "graph-edge", "from": "m", "to": "p", "role": "active" },
+        { "kind": "graph-edge", "from": "m", "to": "j", "role": "active" },
+        { "kind": "graph-node", "node": "m", "role": "target" }
+      ]
+    }
+  ]
+}
+```
+
+## Karte: Wide Table für eine Klassenhierarchie
+quelle: Kap3-ERM2RM.pdf, Folien 16-18
+
+Eine Wide Table speichert die Klassenhierarchie gemeinsam. Sie enthält die Attribute der verschiedenen Klassen. Für Merkmale, die auf eine Instanz nicht zutreffen, entstehen leere Werte. Die Folien vergleichen diesen Entwurf mit vertikaler und horizontaler Partitionierung sowie voller Redundanz.
+
 ## Frage: Wie überführt man eine Entity-Menge mit zusammengesetztem Attribut?
 id: entity-abbildung
 quelle: Kap3-ERM2RM.pdf, Folie 4

@@ -33,6 +33,67 @@ quelle: Stochastik - Kapitel 4 - Elemente der Kombinatorik.pdf, Folie 98
 
 Sind die Größen von \(s\) disjunkten Teilmengen vorgegeben und gilt \(k_1+\dots+k_s=n\), zählt \(\binom{n}{k_1,\dots,k_s}=\frac{n!}{k_1!\cdot\ldots\cdot k_s!}\) die Verteilungen. Die Folie illustriert das mit einer Skatverteilung.
 
+## Ablauf: Das passende Ziehmodell erkennen
+nach: Urnenmodell
+quelle: Stochastik - Kapitel 4 - Elemente der Kombinatorik.pdf, Folien 63-64, 74, 99, 101
+
+```json
+{
+  "id": "ziehmodell-waehlen",
+  "visual": {
+    "kind": "matrix",
+    "matrices": [
+      {
+        "id": "beispiel",
+        "label": "Anzahl der Auswahlen",
+        "layout": "table",
+        "values": [
+          [
+            "nᵏ",
+            "C(n+k−1, k)"
+          ],
+          [
+            "n! / (n−k)!",
+            "C(n, k)"
+          ]
+        ],
+        "rowLabels": [
+          "mit Zurücklegen",
+          "ohne Zurücklegen"
+        ],
+        "colLabels": [
+          "geordnet",
+          "ungeordnet"
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Zuerst die Reihenfolge klären",
+      "text": "Beim mehrfachen Würfeln kann jede Stelle einzeln erfasst werden. Das Folienmodell zieht geordnet und legt die Kugel zurück.",
+      "highlights": [
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 0, "col": 0, "role": "target" }
+      ]
+    },
+    {
+      "title": "Wiederholung klären",
+      "text": "Bei einer Arbeitsgruppe sitzen dieselben Personen zusammen, unabhängig von der Reihenfolge der Auswahl. Eine Person wird höchstens einmal gewählt.",
+      "highlights": [
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 1, "col": 1, "role": "target" }
+      ]
+    },
+    {
+      "title": "Passende Formel ablesen",
+      "text": "Für 4 Personen aus 9 passt der Binomialkoeffizient \\(\\binom94\\). Das Zeichen C in der Tabelle steht für diesen Kombinationstyp.",
+      "highlights": [
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 1, "col": 1, "role": "result" }
+      ]
+    }
+  ]
+}
+```
+
 ## Frage: Welche beiden Entscheidungen bestimmen das kombinatorische Urnenmodell?
 id: urnenmodell-fragen
 quelle: Stochastik - Kapitel 4 - Elemente der Kombinatorik.pdf, Folien 63, 99

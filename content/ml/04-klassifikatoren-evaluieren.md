@@ -34,6 +34,75 @@ quelle: ML04-EvaluierungKlassifikation_OER_final.pdf, Folien 46-51
 
 Die Wahl der Metrik hängt von den Folgen der Fehlklassifikationen ab. Die Baseline ist ein einfacher, reproduzierbarer Vergleich unter denselben Bedingungen. Ein Beispiel ist die ständige Vorhersage der im Training häufigsten Klasse.
 
+## Ablauf: Precision und Recall aus derselben Matrix lesen
+nach: Accuracy, Precision, Recall und F1
+quelle: ML04-EvaluierungKlassifikation_OER_final.pdf, Folien 29-32, 36-37
+
+```json
+{
+  "id": "praezision-recall-ablesen",
+  "visual": {
+    "kind": "matrix",
+    "matrices": [
+      {
+        "id": "beispiel",
+        "label": "Vorhersage und tatsächliche Klasse",
+        "layout": "table",
+        "values": [
+          [
+            4,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "rowLabels": [
+          "Ja",
+          "Nein"
+        ],
+        "colLabels": [
+          "Ja",
+          "Nein"
+        ],
+        "cornerLabel": "vorhergesagt / tatsächlich"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Richtig positive Fälle finden",
+      "text": "Vier Fälle liegen in „Ja“ bei Vorhersage und tatsächlicher Klasse.",
+      "highlights": [
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 0, "col": 0, "role": "result" }
+      ]
+    },
+    {
+      "title": "Precision liest die Zeile",
+      "text": "In der Zeile „Ja“ stehen alle positiven Vorhersagen. Von ihnen sind \\(\\frac{4}{4+3}\\approx0{,}57\\) richtig.",
+      "highlights": [
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 0, "col": 0, "role": "result" },
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 0, "col": 1, "role": "compare" }
+      ]
+    },
+    {
+      "title": "Recall liest die Spalte",
+      "text": "In der Spalte „Ja“ stehen alle tatsächlich positiven Fälle. Das Modell findet \\(\\frac4{4+1}=0{,}8\\) davon.",
+      "highlights": [
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 0, "col": 0, "role": "result" },
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 1, "col": 0, "role": "compare" }
+      ]
+    }
+  ]
+}
+```
+
+## Karte: Unsicherheit eines Stichprobenfehlers
+quelle: ML04-EvaluierungKlassifikation_OER_final.pdf, Folien 59-63, 66-68
+
+Der beobachtete Fehler hängt von der Teststichprobe ab. Die Folien verwenden näherungsweise ein zweiseitiges Konfidenzintervall, wenn die Stichprobe groß genug und der Fehler hinreichend weit von 0 und 1 entfernt ist. Bei 14 Fehlern in 40 Fällen beträgt der geschätzte Fehler 0,35 und das gezeigte 95-%-Intervall liegt ungefähr zwischen 0,20 und 0,50. Beim Vergleich zweier Modelle können dieselben Testbeispiele die Schwankung der Differenz verringern.
+
 ## Frage: Welche drei Anteile des Klassifikationsfehlers unterscheiden die Folien?
 id: fehleranteile
 quelle: ML04-EvaluierungKlassifikation_OER_final.pdf, Folien 5-7

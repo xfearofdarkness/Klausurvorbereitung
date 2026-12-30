@@ -33,6 +33,117 @@ quelle: Stochastik - Kapitel 3 - Diskrete Wahrscheinlichkeitsräume.pdf, Folien 
 
 Bei endlichem \(\Omega\) mit gleich wahrscheinlichen Ergebnissen gilt \(\mathbb P(A)=\frac{\lvert A\rvert}{\lvert\Omega\rvert}\). Beim zweifachen fairen Würfelwurf gibt es 36 geordnete Paare. Vier davon ergeben die Summe 5, also ist \(\mathbb P(X=5)=\frac19\).
 
+## Ablauf: Vier Wege zur Augensumme fünf
+nach: Laplace-Modell
+quelle: Stochastik - Kapitel 3 - Diskrete Wahrscheinlichkeitsräume.pdf, Folien 58-60
+
+```json
+{
+  "id": "augensummen-fuenf",
+  "visual": {
+    "kind": "matrix",
+    "matrices": [
+      {
+        "id": "beispiel",
+        "label": "Augensummen zweier Würfel",
+        "layout": "table",
+        "values": [
+          [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        ],
+        "rowLabels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "colLabels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "cornerLabel": "1. / 2."
+      }
+    ]
+  },
+  "steps": [
+    { "title": "Ergebnisse zählen", "text": "Zeile und Spalte bestimmen das geordnete Paar. Es gibt 36 gleich wahrscheinliche Paare." },
+    {
+      "title": "Summe fünf finden",
+      "text": "Die Paare \\((1,4),(2,3),(3,2),(4,1)\\) haben die gesuchte Augensumme.",
+      "highlights": [
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 0, "col": 3, "role": "target" },
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 1, "col": 2, "role": "target" },
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 2, "col": 1, "role": "target" },
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 3, "col": 0, "role": "target" }
+      ]
+    },
+    {
+      "title": "Wahrscheinlichkeiten ablesen",
+      "text": "Vier Paare von 36 ergeben \\(\\mathbb P(X=5)=\\frac19\\). Bei Summe zwölf gibt es das einzelne Paar \\((6,6)\\) mit Wahrscheinlichkeit \\(\\frac1{36}\\).",
+      "highlights": [
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 0, "col": 3, "role": "done" },
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 1, "col": 2, "role": "done" },
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 2, "col": 1, "role": "done" },
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 3, "col": 0, "role": "done" },
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 5, "col": 5, "role": "result" }
+      ]
+    }
+  ]
+}
+```
+
 ## Frage: Welche drei Axiome muss das Wahrscheinlichkeitsmaß erfüllen?
 id: kolmogorow-axiome
 quelle: Stochastik - Kapitel 3 - Diskrete Wahrscheinlichkeitsräume.pdf, Folie 51

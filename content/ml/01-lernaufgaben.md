@@ -10,6 +10,17 @@ quelle: ML01-Einfuehrung_OER_final.pdf, Folien 31-34
 
 Lernen bedeutet, sich mit Erfahrung \(E\) bei einer Aufgabe \(T\) in Bezug auf ein Qualitätsmaß \(P\) zu verbessern. Beim Dame-Beispiel sind Spiele gegen sich selbst die Erfahrung und der Anteil gewonnener Spiele in der Weltmeisterschaft das Qualitätsmaß.
 
+<table>
+  <thead>
+    <tr><th scope="col">Rolle</th><th scope="col">Beispiel Dame</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Aufgabe T</td><td>Dame spielen</td></tr>
+    <tr><td>Qualitätsmaß P</td><td>Anteil gewonnener Spiele in der Weltmeisterschaft</td></tr>
+    <tr><td>Erfahrung E</td><td>Spiele gegen sich selbst</td></tr>
+  </tbody>
+</table>
+
 ## Karte: Von Trainingsdaten zum Modell
 quelle: ML01-Einfuehrung_OER_final.pdf, Folien 38-41
 
@@ -34,6 +45,64 @@ Nominale Merkmale lassen sich auf Gleichheit prüfen. Ordinale Merkmale besitzen
 quelle: ML02-Klassifikation_OER_final.pdf, Folie 8
 
 In der Lernphase setzt ein zum Modell passender Algorithmus beschriftete Trainingsdaten in einen trainierten Klassifikator um. Bei der Vorhersage ordnet dieser einer neuen Instanz anhand ihrer beschreibenden Merkmale eine Klasse zu.
+
+## Ablauf: Wie Training und Vorhersage zusammenhängen
+nach: Lernphase und Vorhersagephase
+quelle: ML02-Klassifikation_OER_final.pdf, Folien 4-8
+
+```json
+{
+  "id": "klassifikator-zwei-phasen",
+  "visual": {
+    "kind": "graph",
+    "directed": true,
+    "nodes": [
+      { "id": "data", "label": "D", "x": 20, "y": 8, "note": "Trainingsdaten" },
+      { "id": "alg", "label": "L", "x": 59, "y": 8, "note": "Lernalgorithmus" },
+      { "id": "model", "label": "M", "x": 59, "y": 29, "note": "Klassifikator" },
+      { "id": "new", "label": "N", "x": 20, "y": 47, "note": "neue Instanz" },
+      { "id": "y", "label": "K", "x": 83, "y": 47, "note": "Klasse" }
+    ],
+    "edges": [
+      { "to": "alg", "from": "data" },
+      { "to": "model", "from": "alg" },
+      { "to": "model", "from": "new" },
+      { "to": "y", "from": "model" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Mit bekannten Zielwerten trainieren",
+      "text": "Die Trainingsinstanzen liefern beschreibende Merkmale und das Klassenlabel.",
+      "highlights": [
+        { "kind": "graph-edge", "from": "data", "to": "alg", "role": "active" }
+      ]
+    },
+    {
+      "title": "Modell erhalten",
+      "text": "Aus den Beispielen lernt der Algorithmus eine Abbildung von beschreibenden Merkmalen auf Klassen.",
+      "highlights": [
+        { "kind": "graph-edge", "from": "alg", "to": "model", "role": "active" },
+        { "kind": "graph-node", "node": "model", "role": "active" }
+      ]
+    },
+    {
+      "title": "Unbekannte Klasse vorhersagen",
+      "text": "Beim Anwenden sind nur die Merkmale der neuen Instanz bekannt. Der trainierte Klassifikator gibt eine Klasse aus.",
+      "highlights": [
+        { "kind": "graph-edge", "from": "new", "to": "model", "role": "active" },
+        { "kind": "graph-edge", "from": "model", "to": "y", "role": "active" },
+        { "kind": "graph-node", "node": "y", "role": "target" }
+      ]
+    }
+  ]
+}
+```
+
+## Karte: Anwendungsfelder und Spieldaten
+quelle: ML01-Einfuehrung_OER_final.pdf, Folien 10, 19-23
+
+Die Einführung unterscheidet den Einsatz historischer Daten zur Entscheidungsunterstützung, schwer von Hand programmierbare Aufgaben und Programme mit Anpassung an Nutzende. Für Spiele werden Nutzungsdaten, technische Performanzdaten und Daten aus dem Entwicklungsprozess unterschieden.
 
 ## Frage: Wofür stehen \(T\), \(P\) und \(E\) in der formalen Lernaufgabe?
 id: tpe

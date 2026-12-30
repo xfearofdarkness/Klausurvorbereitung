@@ -35,6 +35,86 @@ quelle: Kap2-RelationalesModell.pdf, Folien 19-20
 
 <code>ON DELETE</code> und <code>ON UPDATE</code> regeln Folgen für referenzierende Tupel. <code>NO ACTION</code> kann die Operation bei bestehenden Verweisen zurückweisen. <code>CASCADE</code> gibt die Operation weiter. <code>SET NULL</code> und <code>SET DEFAULT</code> setzen den Fremdschlüssel auf NULL bzw. den Standardwert.
 
+## Ablauf: Fremdschlüssel in zwei Tabellen verfolgen
+nach: Fremdschlüssel und referentielle Integrität
+quelle: Kap2-RelationalesModell.pdf, Folien 5-6, 9
+
+```json
+{
+  "id": "fremdschluessel-fnr",
+  "visual": {
+    "kind": "matrix",
+    "matrices": [
+      {
+        "id": "student",
+        "label": "STUDENT · Ausschnitt",
+        "layout": "table",
+        "colLabels": [
+          "MatrikelNr",
+          "Name",
+          "FNR"
+        ],
+        "values": [
+          [
+            20201111,
+            "Schneider",
+            4
+          ],
+          [
+            20203333,
+            "Müller",
+            5
+          ]
+        ]
+      },
+      {
+        "id": "fachbereich",
+        "label": "FACHBEREICH · Ausschnitt",
+        "layout": "table",
+        "colLabels": [
+          "FNR",
+          "Name"
+        ],
+        "values": [
+          [
+            4,
+            "Design"
+          ],
+          [
+            5,
+            "Informatik und Sprachen"
+          ]
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Im Studierendentupel starten",
+      "text": "MatrikelNr identifiziert den Studierenden. Für die Zuordnung zum Fachbereich lies FNR.",
+      "highlights": [
+        { "kind": "matrix-cell", "matrix": "student", "row": 0, "col": 2, "role": "target" }
+      ]
+    },
+    {
+      "title": "Auf der anderen Seite nachsehen",
+      "text": "Die FNR 4 verweist auf den Eintrag mit demselben Primärschlüssel in FACHBEREICH.",
+      "highlights": [
+        { "kind": "matrix-cell", "matrix": "student", "row": 0, "col": 2, "role": "target" },
+        { "kind": "matrix-cell", "matrix": "fachbereich", "row": 0, "col": 0, "role": "compare" }
+      ]
+    },
+    {
+      "title": "Zuordnung ablesen",
+      "text": "Schneider ist dadurch dem Fachbereich Design zugeordnet.",
+      "highlights": [
+        { "kind": "matrix-cell", "matrix": "fachbereich", "row": 0, "col": 1, "role": "result" }
+      ]
+    }
+  ]
+}
+```
+
 ## Frage: Was zählen Grad und Kardinalität einer Relation?
 id: grad-kardinalitaet
 quelle: Kap2-RelationalesModell.pdf, Folie 4

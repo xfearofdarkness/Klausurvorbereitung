@@ -1,5 +1,10 @@
 {
   "Kap1-Entity-Relationship-Modell.pdf": "ER-Modell",
   "Kap2-RelationalesModell.pdf": "Relationales Modell",
-  "Kap3-ERM2RM.pdf": "ERM → RM"
+  "Kap3-ERM2RM.pdf": "ERM → RM",
+  "Datenbanksysteme__2026_10_13__Vorlesung_01__Einfuehrung.pdf": "Einführung",
+  "Datenbanksysteme__2026_10_13__Vorlesung_02__Aussagenlogik.pdf": "Aussagenlogik",
+  "Datenbanksysteme__2026_11_03__Vorlesung_05__Normalformen.pdf": "Normalformen",
+  "Kap4-DBS-und-Transaktionen.pdf": "DBS und Transaktionen",
+  "Kap5-RelationaleAlgebra.pdf": "Relationenalgebra"
 }

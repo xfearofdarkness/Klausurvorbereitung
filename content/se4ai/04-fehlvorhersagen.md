@@ -25,9 +25,23 @@ quelle: 04_05_mistakes.pdf, Folien 40-42, 46
 Ein unabhängiger Mechanismus wie ein Monitor kann Abweichungen erkennen. Das System braucht zusätzlich eine Reaktion darauf. Bei Graceful Degradation wechselt es nach Erkennung eines Fehlers in einen sicheren Modus mit reduzierter Funktionalität oder Leistung.
 
 ## Karte: Redundanz und Isolation
-quelle: 04_05_mistakes.pdf, Folien 49, 53, 61
+quelle: 04_05_mistakes.pdf, Folien 24, 27, 34, 49, 53, 61
 
 Redundante Komponenten unterstützen Erkennung und Reaktion. Ein Hot Standby übernimmt beim Ausfall, bei Voting zählt die Mehrheit. Abhängigkeit der redundanten Komponenten begrenzt den Nutzen. Isolation soll verhindern, dass sich Fehler von weniger kritischen Komponenten auf kritische Teile ausbreiten.
+
+<table>
+  <caption>Maßnahmen entlang der Fehlerkette</caption>
+  <thead>
+    <tr><th scope="col">Ansatz</th><th scope="col">Wo er eingreift</th><th scope="col">Folienbeispiel</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Freigabe</td><td>Vor der Ausführung</td><td>Bestätigung einer vorgeschlagenen Aktion</td></tr>
+    <tr><td>Rückgängig</td><td>Nach einer Aktion</td><td>Thermostateinstellung überschreiben</td></tr>
+    <tr><td>Leitplanke</td><td>An der Ausgabe</td><td>Toaster mit maximaler Laufzeit und zusätzlichem Wärmesensor</td></tr>
+    <tr><td>Redundanz</td><td>Bei Erkennung oder Reaktion</td><td>Hot Standby oder Mehrheitsentscheidung</td></tr>
+    <tr><td>Isolation</td><td>Zwischen Komponenten</td><td>Weniger kritische Komponenten von kritischen entkoppeln</td></tr>
+  </tbody>
+</table>
 
 ## Frage: Wie unterscheiden sich Bestätigungsanfrage und Informationsanreicherung?
 id: bestaetigen-oder-informieren

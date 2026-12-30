@@ -29,6 +29,57 @@ quelle: 02_risk_lecture.pdf, Folien 41-42
 
 Modellverbesserungen und robustere Modelle können Fehler unwahrscheinlicher machen. Maßnahmen auf Systemebene können die Folgen eines Fehlers mindern, selbst wenn die Vorhersage unverändert bleibt.
 
+## Ablauf: Die Modellpipeline im Transkriptionsdienst
+nach: Modell und Produkt
+quelle: 01_Intro.pdf, Folie 12
+
+```json
+{
+  "id": "transkription-im-system",
+  "visual": {
+    "kind": "graph",
+    "directed": true,
+    "nodes": [
+      { "id": "d", "label": "D", "x": 15, "y": 10, "note": "Trainingsdaten" },
+      { "id": "p", "label": "P", "x": 49, "y": 24, "note": "ML-Pipeline" },
+      { "id": "m", "label": "M", "x": 83, "y": 10, "note": "Spracherkennung" },
+      { "id": "b", "label": "B", "x": 49, "y": 49, "note": "Monitoring" }
+    ],
+    "edges": [
+      { "to": "p", "from": "d" },
+      { "to": "m", "from": "p" },
+      { "to": "b", "from": "m" },
+      { "to": "p", "from": "b" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Trainieren",
+      "text": "Die ML-Pipeline nutzt Trainingsdaten und stellt die Spracherkennung bereit.",
+      "highlights": [
+        { "kind": "graph-edge", "from": "d", "to": "p", "role": "active" },
+        { "kind": "graph-edge", "from": "p", "to": "m", "role": "active" }
+      ]
+    },
+    {
+      "title": "Im Betrieb beobachten",
+      "text": "Das Modellmonitoring beobachtet die Spracherkennung. Der ganze Dienst enthält außerdem etwa Upload, Benutzerkonten und Cloud-Verarbeitung.",
+      "highlights": [
+        { "kind": "graph-edge", "from": "m", "to": "b", "role": "active" },
+        { "kind": "graph-node", "node": "b", "role": "active" }
+      ]
+    },
+    {
+      "title": "Rückkopplung verstehen",
+      "text": "Das Modellmonitoring kann die ML-Pipeline anstoßen. Die Grafik zeigt diesen Ausschnitt aus dem größeren Transkriptionssystem.",
+      "highlights": [
+        { "kind": "graph-edge", "from": "b", "to": "p", "role": "done" }
+      ]
+    }
+  ]
+}
+```
+
 ## Frage: Welche zusätzlichen Ziele hat die Produktentwicklung neben der Genauigkeit des Modells?
 id: modell-produkt-ziele
 quelle: 01_Intro.pdf, Folien 15, 37

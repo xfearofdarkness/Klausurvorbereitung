@@ -34,6 +34,79 @@ quelle: SE1_VL09_Qualitaetsmanagement_01.pdf, Folien 44-45
 
 Ein Zustandsdiagramm liefert Testfälle aus Startzustand, Ereignis und erwartetem Zustand. Die Überdeckung kann auf Zustände, alle gültigen Übergänge oder zusätzlich auf ungültige Ereignisse in bestimmten Zuständen zielen.
 
+## Ablauf: Ein Grenzfall macht den Fehler sichtbar
+nach: Äquivalenzklassen und Grenzwerte
+quelle: SE1_VL09_Qualitaetsmanagement_01.pdf, Folien 11, 41, 43
+
+```json
+{
+  "id": "grenze-guthaben",
+  "visual": {
+    "kind": "matrix",
+    "matrices": [
+      {
+        "id": "beispiel",
+        "label": "Aufladung bei 145 € Kontostand",
+        "layout": "table",
+        "values": [
+          [
+            "5 €",
+            "150 €",
+            "offen",
+            "offen"
+          ]
+        ],
+        "rowLabels": [
+          "Testfall"
+        ],
+        "colLabels": [
+          "Betrag",
+          "Summe",
+          "Soll",
+          "Ist"
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Eingaben am Grenzwert wählen",
+      "text": "145 € plus 5 € treffen gleichzeitig den Mindestbetrag und den höchsten erlaubten Endstand.",
+      "highlights": [
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 0, "col": 0, "role": "target" },
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 0, "col": 1, "role": "target" }
+      ]
+    },
+    {
+      "title": "Soll aus der Spezifikation ableiten",
+      "text": "„Höchstens 150 €“ schließt 150 € ein. Der erwartete Ausgang ist eine erfolgreiche Aufladung.",
+      "highlights": [
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 0, "col": 2, "role": "target" }
+      ],
+      "values": [
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 0, "col": 2, "value": "annehmen" }
+      ]
+    },
+    {
+      "title": "Abweichung erkennen",
+      "text": "Die gezeigte fehlerhafte Implementierung lehnt bereits bei 150 € ab. Der Test macht den Unterschied zwischen erwartetem und tatsächlichem Verhalten sichtbar.",
+      "highlights": [
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 0, "col": 2, "role": "compare" },
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 0, "col": 3, "role": "result" }
+      ],
+      "values": [
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 0, "col": 3, "value": "ablehnen" }
+      ]
+    }
+  ]
+}
+```
+
+## Karte: Vom Fall zur automatisierten Prüfung
+quelle: SE1_VL09_Qualitaetsmanagement_01.pdf, Folien 46-52
+
+Ein Test setzt den Ausgangszustand, führt die Aktion aus und prüft das beobachtbare Ergebnis. JUnit kann denselben Test mit mehreren Eingabedatensätzen ausführen. Für abgelehnte Operationen kann eine erwartete Ausnahme geprüft werden. Die Folien fassen Eigenschaften geeigneter Unit-Tests mit F.I.R.S.T. zusammen.
+
 ## Frage: Was unterscheidet Fehlhandlung, Fehlerzustand und Fehlerwirkung?
 id: fehlerkette
 quelle: SE1_VL09_Qualitaetsmanagement_01.pdf, Folie 11

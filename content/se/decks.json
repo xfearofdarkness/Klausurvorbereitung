@@ -1,5 +1,12 @@
 {
   "SE1_VL01_Vorgehensmodelle.pdf": "Vorgehensmodelle",
   "SE1_VL02_Anforderungsanalyse.pdf": "Anforderungsanalyse",
-  "SE1_VL09_Qualitaetsmanagement_01.pdf": "Qualitätsmanagement und Testen"
+  "SE1_VL09_Qualitaetsmanagement_01.pdf": "Qualitätsmanagement und Testen",
+  "SE1_VL03_Klassendiagramme.pdf": "Klassen- und Paketdiagramme",
+  "SE1_VL04_Verhaltensdiagramme.pdf": "Verhaltensdiagramme",
+  "SE1_VL05_Softwarearchitektur.pdf": "Softwarearchitektur",
+  "SE1_VL06_Entwurfsmuster.pdf": "Entwurfsprinzipien und Strategy",
+  "SE1_VL07_Entwurfsmuster_02_complete.pdf": "Entwurfsmuster",
+  "SE1_VL08_Agentic_SE.pdf": "Agentic Software Engineering",
+  "SE1_VL10_Qualitaetsmanagement_teil02.pdf": "White-Box-Tests und CI"
 }

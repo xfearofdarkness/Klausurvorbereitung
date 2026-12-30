@@ -30,6 +30,60 @@ quelle: Stochastik - Kapitel 2 - Grundräume und Ereignisse.pdf, Folien 41-43
 
 Ein ideales Zufallsexperiment hat einen zufälligen Ausgang und ist unter gleichen, sich gegenseitig nicht beeinflussenden Bedingungen wiederholbar. Die absolute Häufigkeit \(h_{n,a}(A)\) zählt die Versuche mit \(A\), die relative Häufigkeit ist \(r_{n,a}(A)=\frac{h_{n,a}(A)}{n}\).
 
+## Ablauf: Gerade Augenzahlen als Ereignis
+nach: Grundraum und Ereignis
+quelle: Stochastik - Kapitel 2 - Grundräume und Ereignisse.pdf, Folien 23-26
+
+```json
+{
+  "id": "gerade-aug",
+  "intro": "Jede Zelle steht für ein mögliches Ergebnis.",
+  "visual": {
+    "kind": "array",
+    "label": "Mögliche Augenzahlen",
+    "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "steps": [
+    { "title": "Grundraum ansehen", "text": "Beim einfachen Würfelwurf sind die Zahlen 1 bis 6 die möglichen Ergebnisse." },
+    {
+      "title": "Ereignis markieren",
+      "text": "Die Bedingung „gerade“ erfüllen genau die Ergebnisse 2, 4 und 6.",
+      "highlights": [
+        { "kind": "array-index", "index": 1, "role": "target" },
+        { "kind": "array-index", "index": 3, "role": "target" },
+        { "kind": "array-index", "index": 5, "role": "target" }
+      ]
+    },
+    {
+      "title": "Eintreten entscheiden",
+      "text": "Fällt eine 2, liegt das Ergebnis in \\(A=\\{2,4,6\\}\\). Damit tritt das Ereignis ein.",
+      "highlights": [
+        { "kind": "array-index", "index": 1, "role": "result" },
+        { "kind": "array-index", "index": 3, "role": "done" },
+        { "kind": "array-index", "index": 5, "role": "done" }
+      ]
+    }
+  ]
+}
+```
+
+## Karte: Mit Zufallsvariablen rechnen
+quelle: Stochastik - Kapitel 2 - Grundräume und Ereignisse.pdf, Folien 37-39
+
+Summe, Differenz, Produkt und skalare Vielfache werden für jedes Ergebnis einzeln gebildet. Bei zwei Würfeln lesen \(X_1\) und \(X_2\) die beiden Augenzahlen. Die Augensumme ist \(X=X_1+X_2\). Im Urbild \(\{X<4\}\) liegen die Paare \((1,1),(1,2),(2,1)\).
+
+## Karte: Relative Häufigkeiten kombinieren
+quelle: Stochastik - Kapitel 2 - Grundräume und Ereignisse.pdf, Folien 42-44
+
+Relative Häufigkeiten liegen zwischen 0 und 1. Für das sichere Ereignis ist die relative Häufigkeit 1. Sind \(A\) und \(B\) disjunkt, kann man ihre relativen Häufigkeiten für die Vereinigung addieren.
+
 ## Frage: Wie hängen Grundraum, Ergebnis und Ereignis zusammen?
 id: grundraum-ereignis
 quelle: Stochastik - Kapitel 2 - Grundräume und Ereignisse.pdf, Folien 23-25

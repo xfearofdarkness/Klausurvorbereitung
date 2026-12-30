@@ -34,6 +34,64 @@ quelle: SE1_VL01_Vorgehensmodelle.pdf, Folien 39-42
 
 Die Arbeit erfolgt in Sprints, in denen sich das Team selbst organisiert. Regelmäßig entstehen funktionsfähige Zwischenstände. Das unterstützt Anpassungen bei geänderten Anforderungen. Der Foliensteckbrief nennt die unmittelbare Eignung für kleine Teams als Einschränkung.
 
+## Ablauf: Von der Analyse zum geprüften Code
+nach: Wasserfallmodell
+quelle: SE1_VL01_Vorgehensmodelle.pdf, Folien 32-33
+
+```json
+{
+  "id": "wasserfall-uebergabe",
+  "visual": {
+    "kind": "graph",
+    "directed": true,
+    "nodes": [
+      { "id": "a", "label": "A", "x": 12, "y": 6, "note": "Analyse" },
+      { "id": "e", "label": "E", "x": 37, "y": 19, "note": "Entwurf" },
+      { "id": "i", "label": "I", "x": 62, "y": 32, "note": "Implementierung" },
+      { "id": "t", "label": "T", "x": 87, "y": 47, "note": "Test" },
+      { "id": "w", "label": "W", "x": 51, "y": 65, "note": "Wartung" }
+    ],
+    "edges": [
+      { "to": "e", "from": "a" },
+      { "to": "i", "from": "e" },
+      { "to": "t", "from": "i" },
+      { "to": "w", "from": "t" },
+      { "to": "a", "from": "w" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Vorgabe übergeben",
+      "text": "Aus der Analyse geht die Produktdefinition in den Entwurf. Der Entwurf liefert die Spezifikation für die Implementierung.",
+      "highlights": [
+        { "kind": "graph-edge", "from": "a", "to": "e", "role": "active" },
+        { "kind": "graph-edge", "from": "e", "to": "i", "role": "active" }
+      ]
+    },
+    {
+      "title": "Code prüfen",
+      "text": "Die Implementierung übergibt den Code an Test und Integration. Anschließend geht der geprüfte Code in die Wartung.",
+      "highlights": [
+        { "kind": "graph-edge", "from": "i", "to": "t", "role": "active" },
+        { "kind": "graph-edge", "from": "t", "to": "w", "role": "active" }
+      ]
+    },
+    {
+      "title": "Änderung zurückmelden",
+      "text": "Bei einem Änderungswunsch kann die Wartung an frühere Phasen zurückmelden. Der hervorgehobene Rückweg zeigt eine Änderung, die bereits die Analyse betrifft.",
+      "highlights": [
+        { "kind": "graph-edge", "from": "w", "to": "a", "role": "done" }
+      ]
+    }
+  ]
+}
+```
+
+## Karte: Vom Product Backlog zum Sprint
+quelle: SE1_VL01_Vorgehensmodelle.pdf, Folien 39-42
+
+Der Product Owner priorisiert die User Stories im Product Backlog. Das Team wählt die Inhalte für den anstehenden Sprint. Aus der Arbeit entsteht ein Produktinkrement. Das Burndown Chart zeigt, wie viel geschätzte Arbeit im Sprint verbleibt.
+
 ## Frage: Welche Aufgaben erfüllt ein Vorgehensmodell für die Projektorganisation?
 id: nutzen-vorgehensmodell
 quelle: SE1_VL01_Vorgehensmodelle.pdf, Folie 30

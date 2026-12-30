@@ -29,6 +29,57 @@ quelle: 03_requirements.pdf, Folien 75, 78, 80
 
 Anforderungskonflikte werden durch Prioritäten, Entscheidungen, Kompromisse oder Konfigurationen bearbeitet. Die Gründe für Entscheidungen werden dokumentiert. Bei Reviews und mit Prototypen prüfen Stakeholder Lücken und Verständlichkeit. Umweltannahmen werden auf Realismus und Vollständigkeit geprüft.
 
+## Ablauf: Anforderung, Spezifikation und Annahmen zuordnen
+nach: REQ, ASM und SPEC
+quelle: 03_requirements.pdf, Folien 47-52
+
+```json
+{
+  "id": "spurhalteassistent",
+  "visual": {
+    "kind": "graph",
+    "directed": true,
+    "nodes": [
+      { "id": "s", "label": "SPEC", "x": 23, "y": 12, "note": "Software" },
+      { "id": "a", "label": "ASM", "x": 77, "y": 12, "note": "Umgebung" },
+      { "id": "r", "label": "REQ", "x": 50, "y": 46, "note": "Systemwirkung" }
+    ],
+    "edges": [
+      { "to": "r", "from": "s" },
+      { "to": "r", "from": "a" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Wirkung benennen",
+      "text": "REQ beschreibt die Wirkung außerhalb der Software: Das Fahrzeug soll in der Spur bleiben.",
+      "highlights": [
+        { "kind": "graph-node", "node": "r", "role": "active" }
+      ]
+    },
+    {
+      "title": "Softwareverhalten beschreiben",
+      "text": "SPEC beschreibt die Erkennung der Spurlinien im Eingabebild und das Erzeugen von Lenksignalen.",
+      "highlights": [
+        { "kind": "graph-node", "node": "s", "role": "active" },
+        { "kind": "graph-edge", "from": "s", "to": "r", "role": "active" }
+      ]
+    },
+    {
+      "title": "Annahmen dazunehmen",
+      "text": "Die Wirkung hängt auch davon ab, dass Sensoren brauchbare Daten liefern und die Lenkung funktioniert. SPEC und ASM sind gemeinsam zu prüfen.",
+      "highlights": [
+        { "kind": "graph-node", "node": "s", "role": "active" },
+        { "kind": "graph-node", "node": "a", "role": "active" },
+        { "kind": "graph-node", "node": "r", "role": "target" },
+        { "kind": "graph-edge", "from": "s", "to": "r", "role": "active" },
+        { "kind": "graph-edge", "from": "a", "to": "r", "role": "active" }
+      ]
+    }
+  ]
+}
+```
+
 ## Frage: Worauf beziehen sich REQ und SPEC?
 id: requirement-specification
 quelle: 03_requirements.pdf, Folien 39, 46

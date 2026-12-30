@@ -2,5 +2,11 @@
   "ML01-Einfuehrung_OER_final.pdf": "Einführung",
   "ML02-Klassifikation_OER_final.pdf": "Klassifikation",
   "ML03-Entscheidungsbäume_OER_final.pdf": "Entscheidungsbäume",
-  "ML04-EvaluierungKlassifikation_OER_final.pdf": "Evaluierung"
+  "ML04-EvaluierungKlassifikation_OER_final.pdf": "Evaluierung",
+  "ML05-NeuronaleNetze_OER_final.pdf": "Neuronale Netze",
+  "ML06-Bayes_OER_final.pdf": "Bayessches Lernen",
+  "ML07-InstanzbasiertesLernen_OER_final.pdf": "Instanzbasiertes Lernen",
+  "ML08-Regression_OER_final.pdf": "Regression",
+  "ML09-Clustering_OER_final.pdf": "Clustering",
+  "ML10-K_C_Means_OER_final.pdf": "k-Means und c-Means"
 }

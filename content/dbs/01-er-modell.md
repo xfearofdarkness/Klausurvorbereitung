@@ -36,6 +36,69 @@ quelle: Kap1-Entity-Relationship-Modell.pdf, Folien 27-28
 
 Ein Paar aus Minimum und Maximum beschreibt, wie oft eine Entität an einer Beziehung teilnimmt. Im Folienbeispiel hat eine Partei mindestens sieben Mitglieder, während eine Person in keiner oder höchstens einer Partei Mitglied ist.
 
+## Ablauf: Von einzelnen Teilnahmen zur Relationship-Menge
+nach: Entities, Beziehungen und Attribute
+quelle: Kap1-Entity-Relationship-Modell.pdf, Folien 10-11, 16
+
+```json
+{
+  "id": "vorlesungsteilnahme",
+  "visual": {
+    "kind": "graph",
+    "directed": false,
+    "nodes": [
+      { "id": "s1", "label": "s1", "x": 19, "y": 8 },
+      { "id": "s2", "label": "s2", "x": 19, "y": 30 },
+      { "id": "v1", "label": "v1", "x": 81, "y": 8 },
+      { "id": "v3", "label": "v3", "x": 81, "y": 30 }
+    ],
+    "edges": [
+      { "to": "v1", "from": "s1" },
+      { "to": "v1", "from": "s2" },
+      { "to": "v3", "from": "s2" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Zwei Entity-Mengen",
+      "text": "Links stehen zwei Studierende, rechts zwei Vorlesungen aus der Abbildung.",
+      "highlights": [
+        { "kind": "graph-node", "node": "s1", "role": "active" },
+        { "kind": "graph-node", "node": "s2", "role": "active" },
+        { "kind": "graph-node", "node": "v1", "role": "active" },
+        { "kind": "graph-node", "node": "v3", "role": "active" }
+      ]
+    },
+    {
+      "title": "Eine Beziehung lesen",
+      "text": "Die Kante von s1 zu v1 steht für eine einzelne Vorlesungsteilnahme.",
+      "highlights": [
+        { "kind": "graph-edge", "from": "s1", "to": "v1", "role": "active" }
+      ]
+    },
+    {
+      "title": "Relationship-Menge erkennen",
+      "text": "In diesem Ausschnitt gehören die drei markierten Teilnahmen zusammen. s2 nimmt an v1 und v3 teil.",
+      "highlights": [
+        { "kind": "graph-edge", "from": "s1", "to": "v1", "role": "done" },
+        { "kind": "graph-edge", "from": "s2", "to": "v1", "role": "done" },
+        { "kind": "graph-edge", "from": "s2", "to": "v3", "role": "done" }
+      ]
+    }
+  ]
+}
+```
+
+## Karte: Schwache Entity-Mengen
+quelle: Kap1-Entity-Relationship-Modell.pdf, Folien 33-34
+
+Ein schwaches Entity ist in seiner Existenz von einem anderen Entity abhängig. Seine Identifikation kann den Schlüssel des übergeordneten Entitys zusammen mit einem lokalen Unterscheidungsattribut verwenden.
+
+## Karte: Spezialisierung und Aggregation
+quelle: Kap1-Entity-Relationship-Modell.pdf, Folien 36-44
+
+Eine Is-A-Beziehung ordnet Entities einer Unterklasse zu und übernimmt Eigenschaften der Oberklasse. Unterklassen können sich überlappen oder disjunkt sein. Die Spezialisierung kann alle Elemente der Oberklasse erfassen oder nur einen Teil. Bei einer Part-of-Beziehung stehen Objekte als Komponenten eines zusammengesetzten Objekts.
+
 ## Frage: Wodurch unterscheidet sich eine Entity von einer Entity-Menge?
 id: entity-menge
 quelle: Kap1-Entity-Relationship-Modell.pdf, Folien 10-12

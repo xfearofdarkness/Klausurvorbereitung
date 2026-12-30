@@ -34,6 +34,62 @@ quelle: SE1_VL02_Anforderungsanalyse.pdf, Folien 47-48
 
 Ein <code>include</code> bindet einen benötigten Anwendungsfall ein. Ein <code>extend</code> ergänzt einen eigenständig vollständigen Anwendungsfall optional, gegebenenfalls an Erweiterungspunkten und unter Bedingungen.
 
+## Ablauf: Buchausleihe als textuellen Use Case lesen
+nach: Anwendungsfall und Akteur
+quelle: SE1_VL02_Anforderungsanalyse.pdf, Folien 12, 38-39
+
+```json
+{
+  "id": "use-case-ausleihe",
+  "visual": {
+    "kind": "graph",
+    "directed": true,
+    "nodes": [
+      { "id": "start", "label": "1", "x": 50, "y": 5, "note": "Buch ausleihen" },
+      { "id": "pruefen", "label": "2", "x": 50, "y": 28, "note": "Berechtigung" },
+      { "id": "ja", "label": "3", "x": 21, "y": 53, "note": "registrieren" },
+      { "id": "nein", "label": "4", "x": 79, "y": 53, "note": "ablehnen" }
+    ],
+    "edges": [
+      { "to": "pruefen", "from": "start" },
+      { "to": "ja", "label": "erfüllt", "from": "pruefen" },
+      { "to": "nein", "label": "fehlt", "from": "pruefen" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Situation festhalten",
+      "text": "Der Nutzer möchte ein Buch ausleihen. Zum Use Case gehören die verfügbaren Exemplare und der aktuelle Stand der Ausleihen.",
+      "highlights": [
+        { "kind": "graph-node", "node": "start", "role": "active" }
+      ]
+    },
+    {
+      "title": "Voraussetzungen prüfen",
+      "text": "Ein Exemplar muss verfügbar sein. Der Entleiher muss Mitglied sein und darf die Höchstzahl noch nicht erreicht haben.",
+      "highlights": [
+        { "kind": "graph-node", "node": "pruefen", "role": "active" }
+      ]
+    },
+    {
+      "title": "Nachbedingungen beschreiben",
+      "text": "Bei Erfolg sinkt die Zahl freier Exemplare, die Ausleihe wird registriert und das Rückgabedatum gesetzt. Bei fehlender Berechtigung wird die Ausleihe abgelehnt.",
+      "highlights": [
+        { "kind": "graph-node", "node": "ja", "role": "target" },
+        { "kind": "graph-node", "node": "nein", "role": "target" },
+        { "kind": "graph-edge", "from": "pruefen", "to": "ja", "role": "active" },
+        { "kind": "graph-edge", "from": "pruefen", "to": "nein", "role": "active" }
+      ]
+    }
+  ]
+}
+```
+
+## Karte: Lastenheft und User Stories
+quelle: SE1_VL02_Anforderungsanalyse.pdf, Folien 32-35, 41-42, 51-53
+
+Das Lastenheft bündelt die Sicht des Auftraggebers auf Ziel, Anforderungen und Einsatzbereich. User Stories formulieren Anforderungen aus Sicht einer Rolle. Use Cases beschreiben zusammenhängende Abläufe ausführlicher.
+
 ## Frage: Wie unterscheiden sich Benutzeranforderungen von Systemanforderungen?
 id: benutzer-system
 quelle: SE1_VL02_Anforderungsanalyse.pdf, Folien 10, 12

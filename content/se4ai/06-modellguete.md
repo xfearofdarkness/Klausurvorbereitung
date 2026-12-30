@@ -24,6 +24,70 @@ quelle: 06_accuracy.pdf, Folien 52, 58, 60-64
 
 Testdaten sollen die spätere Einsatzverteilung abbilden, die sich über die Zeit verschieben kann. Label Leakage gibt dem Modell über Eingaben das Ziel oder eng damit verbundene Informationen. Data Leakage kann entstehen, wenn Testdaten über Überschneidungen, Vorverarbeitung oder wiederholte Abstimmung in die Entwicklung einfließen.
 
+## Ablauf: Aus „zufrieden“ eine messbare Größe machen
+nach: Messung operationalisieren
+quelle: 06_accuracy.pdf, Folien 31-34
+
+```json
+{
+  "id": "messung-drei-schritte",
+  "visual": {
+    "kind": "matrix",
+    "matrices": [
+      {
+        "id": "beispiel",
+        "label": "Messplan aus der Vorlesung",
+        "layout": "table",
+        "values": [
+          [
+            "Zufriedenheit",
+            "1 bis 5 Sterne"
+          ],
+          [
+            "Stichprobe",
+            "2 % täglich"
+          ],
+          [
+            "Bericht",
+            "Mittelwert über 7 Tage"
+          ]
+        ],
+        "colLabels": [
+          "Teil",
+          "Festlegung"
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Zielgröße festlegen",
+      "text": "Die Zufriedenheit wird durch eine Bewertung auf einer Skala von einem bis fünf Sternen erfasst.",
+      "highlights": [
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 0, "col": 0, "role": "target" },
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 0, "col": 1, "role": "target" }
+      ]
+    },
+    {
+      "title": "Erhebung festlegen",
+      "text": "Die Folie wählt täglich zufällig zwei Prozent der Zielgruppe für eine kurze Befragung aus.",
+      "highlights": [
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 1, "col": 0, "role": "target" },
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 1, "col": 1, "role": "target" }
+      ]
+    },
+    {
+      "title": "Berechnung angeben",
+      "text": "Berichtet wird die mittlere Bewertung aus den in den letzten sieben Tagen eingegangenen Antworten.",
+      "highlights": [
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 2, "col": 0, "role": "result" },
+        { "kind": "matrix-cell", "matrix": "beispiel", "row": 2, "col": 1, "role": "result" }
+      ]
+    }
+  ]
+}
+```
+
 ## Frage: Welche Information liefert eine einfache Baseline bei der Bewertung eines Modells?
 id: baseline
 quelle: 06_accuracy.pdf, Folien 17, 19
