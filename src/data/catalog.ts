@@ -36,5 +36,35 @@ export const catalog = [
     "title": "DSV",
     "subtitle": "Digitale Signalverarbeitung",
     "icon": "🎚️"
+  },
+  {
+    "id": "sto",
+    "title": "Stochastik",
+    "subtitle": "Wahrscheinlichkeit und Kombinatorik",
+    "icon": "🎲"
+  },
+  {
+    "id": "dbs",
+    "title": "DBS",
+    "subtitle": "Datenbanksysteme",
+    "icon": "🗄️"
+  },
+  {
+    "id": "se",
+    "title": "SE",
+    "subtitle": "Software Engineering",
+    "icon": "🛠️"
+  },
+  {
+    "id": "ml",
+    "title": "ML",
+    "subtitle": "Maschinelles Lernen",
+    "icon": "🤖"
+  },
+  {
+    "id": "se4ai",
+    "title": "SE4AI",
+    "subtitle": "Software Engineering für KI-Systeme",
+    "icon": "⚙️"
   }
 ] satisfies SubjectMeta[];
